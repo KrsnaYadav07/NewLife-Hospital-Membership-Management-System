@@ -1,1 +1,38 @@
+﻿@model NewLifeHospital.MVC.Models.PatientInfo
 
+@{
+    ViewData["Title"] = "CancelMembership";
+}
+
+<h1>CancelMembership</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>PatientInfoDetail</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="CancelMembership" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label asp-for="RegistrationId" class="control-label"></label>
+                    <input asp-for="RegistrationId" class="form-control" />
+                    <span asp-validation-for="RegistrationId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Cancel" class="btn btn-primary" onclick="return confirm('Are you sure, you want to cancel membrship?');" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="RegisterForMembership">Back to List</a>
+    </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
